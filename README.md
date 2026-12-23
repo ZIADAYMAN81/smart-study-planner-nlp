@@ -18,13 +18,15 @@ STRATEGIST:
 
 ## Results (balanced IMDB test subset: 1,000 reviews, 500 positive and 500 negative)
 
+![Test accuracy of the three models with overlapping 95% intervals, and how the best model classified positive and negative reviews](docs/results.png)
+
 | Model | Accuracy | Macro F1 |
 |---|---|---|
 | TF-IDF + logistic regression (baseline) | 86.5% | 0.865 |
 | DistilBERT, learning rate 5e-5 | 87.5% | 0.875 |
 | **DistilBERT, learning rate 2e-5** | **87.8%** | **0.878** |
 
-All models were trained on the same balanced subset of 2,000 reviews (two epochs for DistilBERT, on a laptop CPU). Fine-tuning beats the strong classical baseline, and the lower learning rate is slightly better. Training on the full 25,000 reviews, with a GPU, is the obvious next step and typically lifts DistilBERT above 90%. Full metrics and confusion matrices are in [`results/metrics.json`](results/metrics.json).
+All models were trained on the same balanced subset of 2,000 reviews (two epochs for DistilBERT, on a laptop CPU). Fine-tuned DistilBERT scored highest, but its 1.3-point lead over the classical baseline is small for a test of 1,000 reviews. Training on the full 25,000 reviews, with a GPU, is the obvious next step and typically lifts DistilBERT above 90%. Full metrics and confusion matrices are in [`results/metrics.json`](results/metrics.json).
 
 ## What was fixed and improved in this version
 - **Valid evaluation.** The IMDB splits are stored sorted by label, so the original "first 200 / first 100 rows" subsets contained **only negative reviews**, and the reported 100% accuracy was meaningless. Every subset is now shuffled and stratified, and the code checks that both classes are present.
